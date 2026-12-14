@@ -6,6 +6,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>linear-gradient线性渐变函数-光条动效</title>
   <style>
+    @keyframes topFlow {
+      0% {
+        left: -90px;
+        opacity: 0
+      }
+
+      10% {
+        opacity: 1
+      }
+
+      90% {
+        opacity: 1
+      }
+
+      100% {
+        left: 100%;
+        opacity: 0
+      }
+    }
+
     body {
       color: #fff;
       background: black;
@@ -16,7 +36,7 @@
         text-align: center;
       }
 
-      .header {
+      .topbar {
         display: grid;
         grid-template-columns: 1fr auto 1fr;
         align-items: center;
@@ -26,7 +46,7 @@
         position: relative
       }
 
-      .header::after {
+      .topbar::after {
         content: "";
         position: absolute;
         left: 0;
@@ -37,7 +57,7 @@
         box-shadow: 0 0 14px rgba(0, 190, 255, .4);
       }
 
-      .header::before {
+      .topbar::before {
         content: "";
         position: absolute;
         left: 0;
@@ -46,27 +66,7 @@
         height: 2px;
         background: linear-gradient(90deg, transparent, #fff, transparent);
         box-shadow: 0 0 12px var(--cyan);
-        animation: headerFlow 6.5s linear infinite
-      }
-
-      @keyframes headerFlow {
-        0% {
-          left: -90px;
-          opacity: 0
-        }
-
-        10% {
-          opacity: 1
-        }
-
-        90% {
-          opacity: 1
-        }
-
-        100% {
-          left: 100%;
-          opacity: 0
-        }
+        animation: topFlow 6.5s linear infinite
       }
     }
   </style>
@@ -83,8 +83,8 @@
     to-方向：可选，指定渐变的方向，可选值为 to right、to bottom、to left、to top。<br>
     color-stop-list-颜色标列表：颜色标列表，每个颜色标由颜色值和可选的百分比组成。<br>
   </p>
-  <header class="header">
-  </header>
+  <div class="topbar">
+  </div>
 </body>
 
 </html>
