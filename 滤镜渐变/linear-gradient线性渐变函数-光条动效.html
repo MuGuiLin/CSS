@@ -10,6 +10,8 @@
       color: #fff;
       background: black;
 
+      --cyan: #00d4ff;
+
       h1 {
         text-align: center;
       }
@@ -33,6 +35,38 @@
         height: 1px;
         background: linear-gradient(90deg, transparent, rgba(0, 190, 255, .5) 20%, rgba(74, 124, 255, .8) 50%, rgba(0, 190, 255, .5) 80%, transparent);
         box-shadow: 0 0 14px rgba(0, 190, 255, .4);
+      }
+
+      .header::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -11px;
+        width: 90px;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, #fff, transparent);
+        box-shadow: 0 0 12px var(--cyan);
+        animation: headerFlow 6.5s linear infinite
+      }
+
+      @keyframes headerFlow {
+        0% {
+          left: -90px;
+          opacity: 0
+        }
+
+        10% {
+          opacity: 1
+        }
+
+        90% {
+          opacity: 1
+        }
+
+        100% {
+          left: 100%;
+          opacity: 0
+        }
       }
     }
   </style>
